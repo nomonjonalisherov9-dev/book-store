@@ -1,0 +1,113 @@
+/* ==========================================================================
+   Book Store — Rang palitrasi va Dizayn tokenlari
+   Muallif: No'monjon Alisherov
+   ========================================================================== */
+
+:root {
+  /* Asosiy ko'k-binafsha aksent ranglar */
+  --accent-blue: #3B4BFF;
+  --accent-indigo: #6366F1;
+  --accent-violet: #7C3AED;
+  --accent-gradient: linear-gradient(135deg, #3B4BFF 0%, #6366F1 50%, #7C3AED 100%);
+  --accent-gradient-hover: linear-gradient(135deg, #4F5DFF 0%, #7578FF 50%, #8B5CF6 100%);
+
+  /* Glow effektlar */
+  --glow-primary: 0 8px 28px -4px rgba(99, 102, 241, 0.55), 0 0 18px rgba(59, 75, 255, 0.35);
+  --glow-primary-hover: 0 14px 36px -4px rgba(124, 58, 237, 0.7), 0 0 28px rgba(99, 102, 241, 0.5);
+  --glow-soft: 0 0 40px rgba(99, 102, 241, 0.18);
+
+  /* Tipografiya */
+  --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+
+  /* Radius va o'lchamlar */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 9999px;
+  --header-height: 76px;
+  --container-max: 1280px;
+
+  /* Silliq o'tishlar */
+  --transition-fast: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-smooth: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-theme: 0.4s ease;
+}
+
+/* ==========================================================================
+   DARK MODE (Chuqur qora / to'q ko'k-binafsha atmosfera)
+   ========================================================================== */
+[data-theme="dark"] {
+  --bg-page: #060714;
+  --bg-surface: #0D0F23;
+  --bg-surface-elevated: #141733;
+  --bg-card: rgba(16, 19, 43, 0.72);
+  --bg-card-hover: rgba(23, 27, 58, 0.88);
+  --bg-glass: rgba(18, 20, 42, 0.62);
+  --bg-glass-btn: rgba(255, 255, 255, 0.05);
+  --bg-glass-btn-hover: rgba(255, 255, 255, 0.11);
+  --bg-input: rgba(10, 12, 28, 0.75);
+  --bg-modal-backdrop: rgba(3, 4, 12, 0.78);
+
+  --text-primary: #F8FAFC;
+  --text-secondary: #A5B0D6;
+  --text-muted: #6E7AA6;
+
+  --border-subtle: rgba(148, 163, 255, 0.14);
+  --border-strong: rgba(148, 163, 255, 0.28);
+  --border-glass-btn: rgba(255, 255, 255, 0.16);
+
+  --shadow-card: 0 12px 32px -8px rgba(0, 0, 0, 0.65);
+  --shadow-card-hover: 0 24px 48px -12px rgba(0, 0, 0, 0.8), 0 0 28px -6px rgba(99, 102, 241, 0.32);
+  --shadow-modal: 0 28px 80px -12px rgba(0, 0, 0, 0.88), 0 0 40px rgba(99, 102, 241, 0.18);
+
+  --orb-1: rgba(59, 75, 255, 0.22);
+  --orb-2: rgba(124, 58, 237, 0.20);
+  --orb-3: rgba(99, 102, 241, 0.14);
+
+  --badge-bg: rgba(99, 102, 241, 0.16);
+  --badge-text: #A5B4FC;
+  --danger: #F43F5E;
+  --danger-bg: rgba(244, 63, 94, 0.14);
+  --success: #10B981;
+  --success-bg: rgba(16, 185, 129, 0.14);
+}
+
+/* ==========================================================================
+   LIGHT MODE (Toza oq va yumshoq marvarid fon)
+   ========================================================================== */
+[data-theme="light"] {
+  --bg-page: #F6F7FC;
+  --bg-surface: #FFFFFF;
+  --bg-surface-elevated: #FFFFFF;
+  --bg-card: rgba(255, 255, 255, 0.88);
+  --bg-card-hover: #FFFFFF;
+  --bg-glass: rgba(255, 255, 255, 0.78);
+  --bg-glass-btn: rgba(15, 23, 42, 0.045);
+  --bg-glass-btn-hover: rgba(15, 23, 42, 0.09);
+  --bg-input: #F1F3FA;
+  --bg-modal-backdrop: rgba(15, 23, 42, 0.52);
+
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+
+  --border-subtle: rgba(15, 23, 42, 0.09);
+  --border-strong: rgba(59, 75, 255, 0.28);
+  --border-glass-btn: rgba(15, 23, 42, 0.14);
+
+  --shadow-card: 0 10px 28px -8px rgba(15, 23, 42, 0.09);
+  --shadow-card-hover: 0 22px 44px -12px rgba(59, 75, 255, 0.18), 0 0 24px -6px rgba(99, 102, 241, 0.16);
+  --shadow-modal: 0 24px 64px -12px rgba(15, 23, 42, 0.25);
+
+  --orb-1: rgba(59, 75, 255, 0.10);
+  --orb-2: rgba(124, 58, 237, 0.09);
+  --orb-3: rgba(99, 102, 241, 0.08);
+
+  --badge-bg: rgba(99, 102, 241, 0.11);
+  --badge-text: #4338CA;
+  --danger: #E11D48;
+  --danger-bg: rgba(225, 29, 72, 0.10);
+  --success: #059669;
+  --success-bg: rgba(5, 150, 105, 0.10);
+}

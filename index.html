@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Store — O‘zbek Adabiyoti, Ertaklar va Bilimlar Xazinasi | No'monjon Alisherov</title>
+  <meta name="description" content="O‘zbek adabiyoti, xalq ertaklari, dasturlash va ingliz tili kitoblariga bag‘ishlangan zamonaviy kitob do‘koni. Loyiha muallifi: No'monjon Alisherov.">
+
+  <!-- Brauzer tabi uchun chiroyli Icon (Favicon) -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="shortcut icon" type="image/svg+xml" href="favicon.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- CSS fayllar -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Ambient ko'k-binafsha fon nurlari -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+  </div>
+
+  <!-- ======================================================================
+       HEADER / NAVIGATSIYA
+       ====================================================================== -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Book Store">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Book Store</span>
+          <span class="brand-sub" data-i18n="brand_sub">O‘zbek merosi va bilim</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="#top" class="nav-link active" data-i18n="nav_home">Bosh sahifa</a>
+        <a href="#catalog" class="nav-link" data-i18n="nav_catalog">Katalog</a>
+        <a href="#catalog" class="nav-link" id="navFolkLink" data-i18n="nav_folktales">Ertaklar</a>
+        <a href="#catalog" class="nav-link" id="navProgLink" data-i18n="genre_programming">Dasturlash</a>
+        <a href="#catalog" class="nav-link" id="navEngLink" data-i18n="genre_english">Ingliz tili</a>
+        <a href="#heritage" class="nav-link" data-i18n="nav_heritage">Afzalliklar</a>
+      </nav>
+
+      <div class="header-actions">
+        <!-- 3 tilli switcher (UZ / EN / RU) -->
+        <div class="lang-switcher" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="uz">UZ</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="ru">RU</button>
+        </div>
+
+        <!-- Theme Toggle (Dark / Light) -->
+        <button type="button" class="btn-icon" id="themeToggle" aria-label="Toggle theme" title="Dark / Light">
+          <svg id="iconSun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="iconMoon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <!-- Savatcha tugmasi -->
+        <button type="button" class="btn-icon" id="cartOpenBtn" aria-label="Cart">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-badge empty" id="cartBadge">0</span>
+        </button>
+
+        <!-- Mobil menyu tugmasi -->
+        <button type="button" class="btn-icon mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ======================================================================
+         HERO SECTION
+         ====================================================================== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge stagger-1">
+            <span class="hero-badge-dot"></span>
+            <span data-i18n="hero_badge">O‘zbek adabiyoti, 3D ertaklar va zamonaviy bilimlar</span>
+          </div>
+
+          <h1 class="hero-title stagger-2">
+            <span data-i18n="hero_title_1">Ertaklar, adabiyot va</span>
+            <span class="gradient-text" data-i18n="hero_title_highlight">zamonaviy bilimlar</span>
+            <span data-i18n="hero_title_2">olamiga xush kelibsiz</span>
+          </h1>
+
+          <p class="hero-desc stagger-3" data-i18n="hero_desc">
+            3D rasmli xalq ertaklari, mumtoz o‘zbek adabiyoti, dasturlash, ingliz tili va shaxsiy rivojlanish kitoblarini bir maskanda kashf eting. Sotib olishdan oldin kitob sahifalaridan skrinshotlarni ko‘ring!
+          </p>
+
+          <div class="hero-cta stagger-4">
+            <a href="#catalog" class="btn btn-primary" data-i18n="hero_btn_explore">
+              Katalogni ko‘rish
+            </a>
+            <button type="button" class="btn btn-glass" id="heroFolkBtn" data-i18n="hero_btn_folktales">
+              3D Ertaklar
+            </button>
+            <button type="button" class="btn btn-glass" id="heroProgBtn" data-i18n="genre_programming">
+              Dasturlash
+            </button>
+          </div>
+
+          <div class="hero-stats stagger-5">
+            <div class="stat-item">
+              <span class="stat-value" id="statTotalBooks">16+</span>
+              <span class="stat-label" data-i18n="stat_books">Sara kitoblar</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">3D</span>
+              <span class="stat-label" data-i18n="stat_3d">Sahifa skrinshotlari</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">3</span>
+              <span class="stat-label" data-i18n="stat_langs">UZ / EN / RU tillar</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- O'ng tarafdagi tanlangan kitoblar vitrinasi -->
+        <div class="hero-visual stagger-3">
+          <div class="hero-showcase-card">
+            <div class="showcase-header">
+              <span class="showcase-tag" data-i18n="showcase_tag">3D Tanlangan kitoblar</span>
+              <span style="font-size:0.8rem; color:var(--text-muted);">UZ · EN · RU</span>
+            </div>
+
+            <div class="showcase-books" id="heroShowcaseBooks">
+              <!-- JS orqali sara kitoblar chiqariladi -->
+            </div>
+
+            <div class="showcase-author-pill">
+              <span style="color:var(--text-secondary);" data-i18n="author_label">Loyiha muallifi:</span>
+              <strong style="color:var(--accent-indigo);">No'monjon Alisherov</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         KITOBLAR KATALOGI
+         ====================================================================== -->
+    <section class="section" id="catalog">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <h2 class="section-title" data-i18n="catalog_title">Kitoblar katalogi</h2>
+            <p class="section-subtitle" data-i18n="catalog_subtitle">Janr bo‘yicha tanlang, sahifa skrinshotlarini ko‘ring va onlayn buyurtma bering</p>
+          </div>
+          <div style="font-size:0.88rem; color:var(--text-muted);" id="catalogCountLabel"></div>
+        </div>
+
+        <!-- Qidiruv va saralash paneli -->
+        <div class="catalog-toolbar reveal">
+          <div class="search-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="searchInput" class="search-input" data-i18n-placeholder="search_placeholder" placeholder="Kitob nomi, muallif yoki mavzu bo‘yicha qidirish...">
+          </div>
+
+          <select id="sortSelect" class="sort-select" aria-label="Sort books">
+            <option value="default" data-i18n="sort_default">Saralash: Standart</option>
+            <option value="price-asc" data-i18n="sort_price_asc">Narx: Arzondan qimmatga</option>
+            <option value="price-desc" data-i18n="sort_price_desc">Narx: Qimmatdan arzonga</option>
+            <option value="title-asc" data-i18n="sort_title_asc">Nomi: A–Z</option>
+          </select>
+        </div>
+
+        <!-- Janr filtrlari -->
+        <div class="genre-filters reveal" id="genreFilters" role="tablist">
+          <!-- JS orqali yaratiladi -->
+        </div>
+
+        <!-- Kitoblar ro'yxati -->
+        <div class="books-grid" id="booksGrid">
+          <!-- JS orqali yaratiladi -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         AFZALLIKLAR BO'LIMI
+         ====================================================================== -->
+    <section class="section" id="heritage">
+      <div class="container">
+        <div class="heritage-banner reveal">
+          <div class="feature-box">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+            </div>
+            <h3 data-i18n="feat_1_title">3D Ertaklar va Sahifa Skrinshotlari</h3>
+            <p data-i18n="feat_1_desc">Qizil qalpoqcha, Zumrad va Qimmat, Sariq devni minib kabi asarlarning har bir betiga mos 3D illustratsiyalarni sotib olishdan oldin ko‘ring.</p>
+          </div>
+
+          <div class="feature-box">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <h3 data-i18n="feat_2_title">Dasturlash va Ingliz tili</h3>
+            <p data-i18n="feat_2_desc">Python, JavaScript, Algoritmlar, English Grammar va IELTS 8.0+ kabi zamonaviy va manfaatli o‘quv qo‘llanmalari.</p>
+          </div>
+
+          <div class="feature-box">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+            </div>
+            <h3 data-i18n="feat_3_title">Tezkor Buyurtma Tizimi</h3>
+            <p data-i18n="feat_3_desc">Bir bosishda buyurtma bering — so‘rovingiz to‘g‘ridan-to‘g‘ri do‘kon boshqaruv paneliga yetib boradi.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       FOOTER (Muallif: No'monjon Alisherov + Eng pastda Admin Panel)
+       ====================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="margin-bottom:14px;">
+            <div class="brand-logo">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              </svg>
+            </div>
+            <div class="brand-text">
+              <span class="brand-name">Book Store</span>
+              <span class="brand-sub" data-i18n="brand_sub">O‘zbek merosi va bilim</span>
+            </div>
+          </div>
+          <p style="font-size:0.88rem; color:var(--text-secondary); max-width:350px;" data-i18n="footer_desc">
+            O‘zbek adabiyoti, 3D xalq ertaklari, dasturlash va ingliz tili bo‘yicha foydali kitoblarni jamlagan zamonaviy kitob do‘koni.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-heading" data-i18n="footer_nav">Bo‘limlar</h4>
+          <ul class="footer-links">
+            <li><a href="#top" data-i18n="nav_home">Bosh sahifa</a></li>
+            <li><a href="#catalog" data-i18n="nav_catalog">Katalog</a></li>
+            <li><a href="#heritage" data-i18n="nav_heritage">Afzalliklar</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading" data-i18n="footer_genres">Janrlar</h4>
+          <ul class="footer-links">
+            <li><a href="#catalog" class="footer-genre-link" data-genre="folk" data-i18n="genre_folk">Xalq ertaklari</a></li>
+            <li><a href="#catalog" class="footer-genre-link" data-genre="programming" data-i18n="genre_programming">Dasturlash</a></li>
+            <li><a href="#catalog" class="footer-genre-link" data-genre="english" data-i18n="genre_english">Ingliz tili</a></li>
+            <li><a href="#catalog" class="footer-genre-link" data-genre="classic" data-i18n="genre_classic">Mumtoz adabiyot</a></li>
+            <li><a href="#catalog" class="footer-genre-link" data-genre="modern" data-i18n="genre_modern">Zamonaviy nasr</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="currentYear">2026</span> Book Store. <span data-i18n="footer_rights">Barcha huquqlar himoyalangan.</span></span>
+        <div class="author-credit">
+          <span data-i18n="author_label">Loyiha muallifi:</span>
+          <strong>No'monjon Alisherov</strong>
+        </div>
+      </div>
+
+      <!-- Footerning eng pastki qismida Admin Panel tugmasi -->
+      <div class="footer-admin-bar">
+        <button type="button" class="btn btn-glass btn-sm" id="footerAdminBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span data-i18n="nav_admin">Admin panel</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       KITOB TAFSILOTI, 3D SAHIFA SKRINSHOTLARI VA SOTIB OLISH MODALI
+       ====================================================================== -->
+  <div class="modal-overlay" id="bookDetailModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h3 class="modal-title" id="detailModalHeading" data-i18n="modal_book_detail">Kitob haqida</h3>
+        <button type="button" class="btn-icon" data-close-modal="bookDetailModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="bookDetailContent">
+        <!-- JS orqali to'ldiriladi -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       BUYURTMA BERISH (SOTIB OLISH) MODALI
+       ====================================================================== -->
+  <div class="modal-overlay" id="checkoutModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h3 class="modal-title" data-i18n="checkout_title">Buyurtmani rasmiylashtirish</h3>
+        <button type="button" class="btn-icon" data-close-modal="checkoutModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="checkout-summary" id="checkoutSummary">
+          <!-- Tanlangan kitob(lar) va summa -->
+        </div>
+
+        <form id="checkoutForm">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="orderFirstName" data-i18n="order_first_name">Ism *</label>
+              <input type="text" id="orderFirstName" class="form-control" required autocomplete="given-name">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="orderLastName" data-i18n="order_last_name">Familiya *</label>
+              <input type="text" id="orderLastName" class="form-control" required autocomplete="family-name">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="orderPhone" data-i18n="order_phone">Telefon raqami *</label>
+            <input type="tel" id="orderPhone" class="form-control" required placeholder="+998 90 123 45 67" autocomplete="tel">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="orderGmail">Gmail</label>
+            <input type="email" id="orderGmail" class="form-control" placeholder="example@gmail.com" autocomplete="email">
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;" data-i18n="order_submit_btn">
+            Buyurtmani tasdiqlash
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       SAVATCHA (CART DRAWER)
+       ====================================================================== -->
+  <div class="drawer-overlay" id="cartDrawer" aria-hidden="true">
+    <aside class="drawer" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 class="modal-title" data-i18n="cart_title">Savatcha</h3>
+        <button type="button" class="btn-icon" id="cartCloseBtn" aria-label="Close">✕</button>
+      </div>
+      <div class="drawer-body" id="cartItemsContainer">
+        <!-- JS orqali to'ldiriladi -->
+      </div>
+      <div class="drawer-footer">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+          <span style="color:var(--text-secondary); font-weight:600;" data-i18n="cart_total">Jami summa:</span>
+          <strong style="font-size:1.2rem; color:var(--accent-indigo);" id="cartTotalPrice">0</strong>
+        </div>
+        <button type="button" class="btn btn-primary" style="width:100%;" id="checkoutBtn" data-i18n="cart_checkout">
+          Buyurtma berish
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ======================================================================
+       ADMIN PAROL MODALI
+       ====================================================================== -->
+  <div class="modal-overlay" id="adminLoginModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-dialog modal-sm" id="adminLoginDialog">
+      <div class="modal-header">
+        <h3 class="modal-title" data-i18n="admin_login_title">Admin panelga kirish</h3>
+        <button type="button" class="btn-icon" data-close-modal="adminLoginModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:0.88rem; color:var(--text-secondary); margin-bottom:16px;" data-i18n="admin_login_desc">
+          Katalog va buyurtmalarni boshqarish uchun maxsus admin parolini kiriting.
+        </p>
+
+        <div class="alert-error" id="adminLoginError" data-i18n="admin_wrong_password">
+          Parol noto‘g‘ri! Iltimos, qaytadan urinib ko‘ring.
+        </div>
+
+        <form id="adminLoginForm">
+          <div class="form-group">
+            <label class="form-label" for="adminPasswordInput" data-i18n="admin_password_label">Parol</label>
+            <div class="password-wrap">
+              <input type="password" id="adminPasswordInput" class="form-control" autocomplete="off" required placeholder="••••••••••••">
+              <button type="button" class="password-toggle" id="togglePasswordVis" aria-label="Show password">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;" data-i18n="admin_login_btn">
+            Kirish
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       ADMIN PANEL MODALI (KITOBLAR CRUD + BUYURTMALAR)
+       ====================================================================== -->
+  <div class="modal-overlay" id="adminPanelModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title" data-i18n="admin_panel_title">Admin Boshqaruv Paneli</h3>
+          <span style="font-size:0.78rem; color:var(--text-muted);">No'monjon Alisherov · Book Store CMS</span>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <button type="button" class="btn btn-glass btn-sm" id="adminResetDataBtn" data-i18n="admin_reset_btn">Standart bazani tiklash</button>
+          <button type="button" class="btn btn-danger btn-sm" id="adminLogoutBtn" data-i18n="admin_logout_btn">Chiqish</button>
+          <button type="button" class="btn-icon" data-close-modal="adminPanelModal" aria-label="Close">✕</button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <!-- Admin statistika -->
+        <div class="admin-stats admin-stats-4">
+          <div class="admin-stat-box">
+            <strong id="adminStatCount">0</strong>
+            <span data-i18n="admin_stat_total">Jami kitoblar</span>
+          </div>
+          <div class="admin-stat-box">
+            <strong id="adminStatOrders">0</strong>
+            <span data-i18n="admin_stat_orders">Buyurtmalar</span>
+          </div>
+          <div class="admin-stat-box">
+            <strong id="adminStatFolk">0</strong>
+            <span data-i18n="genre_folk">Xalq ertaklari</span>
+          </div>
+          <div class="admin-stat-box">
+            <strong id="adminStatAvgPrice">0</strong>
+            <span data-i18n="admin_stat_avg">O‘rtacha narx</span>
+          </div>
+        </div>
+
+        <!-- Admin ichki tablar: Kitoblar | Buyurtmalar -->
+        <div class="admin-main-tabs" role="tablist">
+          <button type="button" class="admin-main-tab active" data-admin-tab="books">
+            <span data-i18n="admin_tab_books">Kitoblar boshqaruvi</span>
+          </button>
+          <button type="button" class="admin-main-tab" data-admin-tab="orders">
+            <span data-i18n="admin_tab_orders">Kelgan buyurtmalar</span>
+            <span class="orders-pill" id="adminOrdersBadge">0</span>
+          </button>
+        </div>
+
+        <!-- TAB 1: KITOBLAR CRUD -->
+        <div id="adminBooksTab">
+          <div class="admin-layout">
+            <!-- Chap: Kitob qo'shish / Tahrirlash formasi -->
+            <div class="admin-panel-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                <h4 id="adminFormHeading" data-i18n="admin_add_title">Yangi kitob qo‘shish</h4>
+                <button type="button" class="btn btn-glass btn-sm" id="adminCancelEditBtn" style="display:none;" data-i18n="admin_cancel_edit">Bekor qilish</button>
+              </div>
+
+              <form id="adminBookForm">
+                <input type="hidden" id="editBookId">
+
+                <!-- 3 til uchun tablar -->
+                <div class="lang-tabs" role="tablist">
+                  <button type="button" class="lang-tab-btn active" data-form-lang="uz">O‘zbekcha (UZ)</button>
+                  <button type="button" class="lang-tab-btn" data-form-lang="en">English (EN)</button>
+                  <button type="button" class="lang-tab-btn" data-form-lang="ru">Русский (RU)</button>
+                </div>
+
+                <!-- UZ maydonlar -->
+                <div class="form-lang-pane" data-pane="uz">
+                  <div class="form-group">
+                    <label class="form-label" data-i18n="form_title_uz">Kitob nomi (UZ) *</label>
+                    <input type="text" id="bookTitleUz" class="form-control" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" data-i18n="form_author_uz">Muallif (UZ) *</label>
+                    <input type="text" id="bookAuthorUz" class="form-control" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" data-i18n="form_desc_uz">Qisqacha tavsif (UZ) *</label>
+                    <textarea id="bookDescUz" class="form-control" required></textarea>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" data-i18n="form_excerpt_uz">O‘qish uchun parcha (UZ)</label>
+                    <textarea id="bookExcerptUz" class="form-control"></textarea>
+                  </div>
+                </div>
+
+                <!-- EN maydonlar -->
+                <div class="form-lang-pane" data-pane="en" style="display:none;">
+                  <div class="form-group">
+                    <label class="form-label" data-i18n="form_title_en">Book Title (EN)</label>
+                    <input type="text" id="bookTitleEn" class="form-control">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" data-i18n="form_author_en">Author (EN)</label>
+                    <input type="text" id="bookAuthorEn" class="form-control">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" data-i18n="form_desc_en">Short Description (EN)</label>
+                    <textarea id="bookDescEn" class="form-control"></textarea>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" data-i18n="form_excerpt_en">Reading Excerpt (EN)</label>
+                    <textarea id="bookExcerptEn" class="form-control"></textarea>
+                  </div>
+                </div>
+
+                <!-- RU maydonlar -->
+                <div class="form-lang-pane" data-pane="ru" style="display:none;">
+                  <div class="form-group">
+                    <label class="form-label" data-i18n="form_title_ru">Название книги (RU)</label>
+                    <input type="text" id="bookTitleRu" class="form-control">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" data-i18n="form_author_ru">Автор (RU)</label>
+                    <input type="text" id="bookAuthorRu" class="form-control">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" data-i18n="form_desc_ru">Краткое описание (RU)</label>
+                    <textarea id="bookDescRu" class="form-control"></textarea>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" data-i18n="form_excerpt_ru">Отрывок для чтения (RU)</label>
+                    <textarea id="bookExcerptRu" class="form-control"></textarea>
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label class="form-label" for="bookGenre" data-i18n="form_genre">Janr</label>
+                    <select id="bookGenre" class="form-control">
+                      <option value="folk" data-i18n="genre_folk">Xalq ertaklari</option>
+                      <option value="programming" data-i18n="genre_programming">Dasturlash</option>
+                      <option value="english" data-i18n="genre_english">Ingliz tili</option>
+                      <option value="classic" data-i18n="genre_classic">Mumtoz adabiyot</option>
+                      <option value="historical" data-i18n="genre_historical">Tarixiy asarlar</option>
+                      <option value="modern" data-i18n="genre_modern">Zamonaviy nasr</option>
+                      <option value="poetry" data-i18n="genre_poetry">Nazm va doston</option>
+                      <option value="selfdev" data-i18n="genre_selfdev">Shaxsiy rivojlanish</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="bookPrice" data-i18n="form_price">Narxi (so‘m) *</label>
+                    <input type="number" id="bookPrice" class="form-control" min="0" step="1000" value="45000" required>
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label class="form-label" for="bookYear" data-i18n="form_year">Nashr yili</label>
+                    <input type="text" id="bookYear" class="form-control" value="2025">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="bookPages" data-i18n="form_pages">Sahifalar soni</label>
+                    <input type="number" id="bookPages" class="form-control" min="1" value="240">
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label class="form-label" for="bookPalette" data-i18n="form_palette">Muqova uslubi (3D)</label>
+                    <select id="bookPalette" class="form-control">
+                      <option value="indigo">Ko‘k-binafsha (Indigo Glow)</option>
+                      <option value="emerald">Zumrad-yashil (Emerald)</option>
+                      <option value="crimson">Yoqut-qizil (Crimson)</option>
+                      <option value="gold">Tilla-qahrabo (Royal Gold)</option>
+                      <option value="ocean">Firuza-moviy (Samarkand Blue)</option>
+                      <option value="violet">To‘q binafsha (Cosmic Violet)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="bookCoverUrl" data-i18n="form_cover_url">Rasm URL</label>
+                    <input type="url" id="bookCoverUrl" class="form-control" placeholder="https://...">
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="bookCoverFile" data-i18n="form_cover_file">Qurilmadan rasm yuklash</label>
+                  <input type="file" id="bookCoverFile" class="form-control" accept="image/*">
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width:100%;" id="adminSaveBtn" data-i18n="admin_save_btn">
+                  Kitobni saqlash
+                </button>
+              </form>
+            </div>
+
+            <!-- O'ng: Mavjud kitoblar ro'yxati -->
+            <div class="admin-panel-card">
+              <h4 style="margin-bottom:14px;" data-i18n="admin_list_title">Mavjud kitoblar</h4>
+              <div class="admin-book-list" id="adminBookList">
+                <!-- JS orqali to'ldiriladi -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: KELGAN BUYURTMALAR -->
+        <div id="adminOrdersTab" style="display:none;">
+          <div class="admin-panel-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
+              <h4 data-i18n="admin_orders_heading">Mijozlardan kelgan buyurtmalar</h4>
+              <span style="font-size:0.82rem; color:var(--text-muted);" data-i18n="admin_orders_sub">Ism, familiya, telefon raqami va tanlangan kitoblar</span>
+            </div>
+            <div class="orders-list" id="adminOrdersList">
+              <!-- JS orqali to'ldiriladi -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast xabarnomalar -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- JS modullar -->
+  <script src="js/i18n.js"></script>
+  <script src="js/covers.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
